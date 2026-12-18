@@ -300,10 +300,46 @@
   };
   let aLoggedIn = false;
 
-  function getContent() { return { ...CONTENT_DEFAULTS, ...JSON.parse(localStorage.getItem(CONTENT_KEY) || '{}') }; }
+  /*
+   * サイト文言の優先順位（config/content）
+   * ------------------------------------------------------------
+   * Firestore には「管理画面で書き換えた項目」だけを保存する。
+   * 各項目には、編集した時点のコード初期値を _base に一緒に記録する。
+   *
+   *   { svcBoothDesc: '管理画面で書いた文', _base: { svcBoothDesc: '編集時の CONTENT_DEFAULTS の文' } }
+   *
+   * 表示時のルール：
+   *   - _base[key] が今の CONTENT_DEFAULTS[key] と同じ → 管理画面の値を使う
+   *   - 違う（＝その後コード側で初期値を書き換えた）→ コードの初期値を使う
+   *   - _base が無い古い形式のデータ → コードの初期値を使う
+   * つまり CONTENT_DEFAULTS を書き換えれば、Firestore を手で直さなくても新しい文が表示される。
+   * 管理画面で初期値と同じ文に戻して保存すると、その項目は Firestore から消える。
+   */
+  function readStoredContent() {
+    try { return JSON.parse(localStorage.getItem(CONTENT_KEY) || '{}') || {}; } catch(e) { return {}; }
+  }
+  function activeOverrides(stored) {
+    const base = (stored && typeof stored._base === 'object' && stored._base) || {};
+    const out = {};
+    for (const key of Object.keys(CONTENT_DEFAULTS)) {
+      if (typeof stored[key] === 'string' && Object.prototype.hasOwnProperty.call(base, key) && base[key] === CONTENT_DEFAULTS[key]) {
+        out[key] = stored[key];
+      }
+    }
+    return out;
+  }
+  function getContent() { return { ...CONTENT_DEFAULTS, ...activeOverrides(readStoredContent()) }; }
   async function saveContent(c) {
-    await setDoc(contentDoc, c);
-    localStorage.setItem(CONTENT_KEY, JSON.stringify(c));
+    // 初期値と違う項目だけを、編集時点の初期値（_base）付きで保存する
+    const data = { _base: {} };
+    for (const key of Object.keys(CONTENT_DEFAULTS)) {
+      if (typeof c[key] === 'string' && c[key] !== CONTENT_DEFAULTS[key]) {
+        data[key] = c[key];
+        data._base[key] = CONTENT_DEFAULTS[key];
+      }
+    }
+    await setDoc(contentDoc, data);
+    localStorage.setItem(CONTENT_KEY, JSON.stringify(data));
   }
   async function loadContent() {
     try {
