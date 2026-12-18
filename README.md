@@ -20,3 +20,13 @@ VRChat向け3Dモデルの制作・販売をBOOTHにて展開するクリエイ�
 - データ管理: Firebase Firestore（ニュース・脚本作品・ヒーロー画像・サイト内容をパスワード保護の管理画面から編集）
   - サイト文言: `main.js` の `CONTENT_DEFAULTS` を書き換えれば、そのまま表示に反映される（Firestore の手動修正は不要）。Firestore(`config/content`)には管理画面で書き換えた項目だけが、編集時点の初期値(`_base`)付きで保存され、その後コード側の初期値が変わった項目はコードの文が優先される
 - ホスティング: GitHub Pages（mainブランチ / `/docs`）
+
+## テスト
+
+`docs/assets/js/utils.js` の純粋関数（日付フォーマット・HTMLエスケープ・URL検証・ハッシュ）に単体テストがあります。依存パッケージは不要で、Node.js 20以上の組み込みテストランナーを使います。
+
+```sh
+npm test
+```
+
+GitHub Actions（`.github/workflows/test.yml`）で push / PR ごとに自動実行されます。

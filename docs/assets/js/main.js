@@ -45,6 +45,7 @@
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js';
   import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js';
   import { initializeAppCheck, ReCaptchaV3Provider } from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-app-check.js';
+  import { fmtDate, fmtDateTime, esc, escUrl, hashPass } from './utils.js';
 
   const firebaseConfig = {
     apiKey: "AIzaSyBjWngd-IsV2j0zTMUtbl51p3QrCq3t17s",
@@ -182,22 +183,6 @@
   let newsFilter = 'all';
   let allPosts = [];
 
-  function fmtDate(iso) {
-    const d = new Date(iso);
-    return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
-  }
-  function fmtDateTime(iso) {
-    const d = new Date(iso);
-    return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-  }
-  function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-  function escUrl(s) {
-    s = s || '';
-    if (/^(https?:\/\/|\/)/i.test(s)) return esc(s);
-    if (s && !s.includes(':')) return esc('/' + s);
-    return '';
-  }
-
   async function loadPosts() {
     const q = query(newsCol, orderBy('date', 'desc'));
     const snap = await getDocs(q);
@@ -282,10 +267,6 @@
   let aLoginAttempts = 0;
   let aLoginLocked   = false;
 
-  async function hashPass(str) {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
-  }
   const CONTENT_KEY = '3ss_content';
   const contentDoc = doc(db, 'config', 'content');
   const CONTENT_DEFAULTS = {
