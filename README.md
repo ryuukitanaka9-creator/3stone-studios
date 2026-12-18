@@ -18,5 +18,5 @@ VRChat向け3Dモデルの制作・販売をBOOTHにて展開するクリエイ�
 
 - 静的サイト（`docs/index.html` + `assets/css/style.css` + `assets/js/main.js`）
 - データ管理: Firebase Firestore（ニュース・脚本作品・ヒーロー画像・サイト内容をパスワード保護の管理画面から編集）
-  - 注意: Firestore(`config/content`)の値はコード内の初期値(`CONTENT_DEFAULTS`)より常に優先される。表示テキストを変更する場合はFirestore側の更新も必要
+  - サイト文言: `main.js` の `CONTENT_DEFAULTS` を書き換えれば、そのまま表示に反映される（Firestore の手動修正は不要）。Firestore(`config/content`)には管理画面で書き換えた項目だけが、編集時点の初期値(`_base`)付きで保存され、その後コード側の初期値が変わった項目はコードの文が優先される
 - ホスティング: GitHub Pages（mainブランチ / `/docs`）
