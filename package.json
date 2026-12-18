@@ -1,0 +1,12 @@
+{
+  "name": "3stone-studios",
+  "private": true,
+  "type": "module",
+  "description": "Static site for 3 Stone Studios (served from docs/ on GitHub Pages). This file only exists to run tests.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
