@@ -2,24 +2,39 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // 書きこめるのは、Googleでログインした管理者だけ。
+    // このリポジトリは公開なので、メールアドレスはここに書かない。
+    // Firebase コンソールに貼るときに ADMIN_EMAIL を本人のものに置きかえる。
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'ADMIN_EMAIL';
+    }
+
     match /news/{doc} {
       allow read: if true;
-      allow write: if true;
+      allow write: if isAdmin();
     }
 
     match /scripts/{doc} {
       allow read: if true;
-      allow write: if true;
+      allow write: if isAdmin();
     }
 
     match /config/{doc} {
       allow read: if true;
-      allow write: if true;
+      allow write: if isAdmin();
     }
 
     match /heroSlides/{doc} {
       allow read: if true;
-      allow write: if true;
+      allow write: if isAdmin();
+    }
+
+    // 管理画面が「この人は管理者か」を確かめるための場所。データは置かない。
+    match /admin/{doc} {
+      allow read: if isAdmin();
+      allow write: if false;
     }
 
     // 上記以外は全拒否

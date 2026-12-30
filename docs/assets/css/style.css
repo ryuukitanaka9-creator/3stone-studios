@@ -487,17 +487,6 @@
 
   .save-ok.show { opacity: 1; }
 
-  /* ─── SNS ─── */
-  .sns-links { display: flex; gap: 1rem; align-items: center; }
-  .sns-link {
-    display: inline-flex; align-items: center; gap: .4em;
-    font-family: 'Space Mono', monospace;
-    font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--muted); text-decoration: none;
-    transition: color .2s;
-  }
-  .sns-link:hover { color: var(--green); }
-
   /* ─── NAV RIGHT ─── */
   .nav-right { display: flex; align-items: center; gap: 1rem; }
   .nav-booth-btn {
@@ -509,11 +498,6 @@
     transition: opacity .2s;
   }
   .nav-booth-btn:hover { opacity: .8; }
-  .nav-sns-icon {
-    color: var(--muted); display: flex; align-items: center;
-    transition: color .2s; text-decoration: none;
-  }
-  .nav-sns-icon:hover { color: var(--green); }
   .nav-mobile-only { display: none; }
 
   /* ─── HERO SLIDER ─── */
@@ -598,7 +582,7 @@
     nav { padding: 1.5rem; }
     nav.scrolled { padding: 1rem 1.5rem; }
     .hamburger { display: flex; }
-    .nav-booth-btn, .nav-sns-icon { display: none; }
+    .nav-booth-btn { display: none; }
     .nav-mobile-only { display: list-item; }
     .nav-links {
       display: flex; flex-direction: column;

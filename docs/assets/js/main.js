@@ -45,6 +45,7 @@
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js';
   import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js';
   import { initializeAppCheck, ReCaptchaV3Provider } from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-app-check.js';
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
   import { fmtDate, fmtDateTime, esc, escUrl, hashPass } from './utils.js';
 
   const firebaseConfig = {
@@ -229,7 +230,7 @@
     card.className = 'split-row';
     card.innerHTML = `
       <div class="news-meta">
-        <span class="news-cat cat-${p.cat}">${CAT_LABELS[p.cat]}</span>
+        <span class="news-cat cat-${esc(String(p.cat))}">${esc(CAT_LABELS[p.cat] || 'その他')}</span>
         <span class="news-date">${fmtDate(p.date)}</span>
       </div>
       <h3 class="news-title">${esc(p.title)}</h3>
@@ -277,7 +278,7 @@
     svcRecruitTitle: 'オリジナル脚本の映画化に向けて、制作仲間を募集しています',
     svcRecruitBody: '脚本完成後、実際の映画として制作するにあたり、共に動いてくださる制作スタジオ・プロデューサー・関係者の方を探しています。撮影・キャスティング・資金面など、映画化に向けて必要となる工程全般でご協力いただける方を歓迎します。まずは脚本を読んでいただくところからでも構いません。',
     svc3dDesc: 'VRC用のモデリングはもちろん、家・ワールド用の小物、VRCに関係のないものまで、Blenderで作れるものなら何でも対応可能です。料金は内容によって変わるため要相談。参考画像や簡単な雰囲気の説明だけでもお気軽にご相談ください。ご希望のイメージ・用途に沿って制作します。',
-    svcBoothDesc: 'BOOTHをはじめとした各種プラットフォームで、購入してすぐに使える3Dモデルを販売しています。VRChat向けのアクセサリー・装飾品を中心に、既存アバターにそのまま組み込める即戦力アイテムを継続的に制作。改変のしやすさや軽量性にもこだわり、購入後すぐにワールドで使える完成度を意識しています。',
+    svcBoothDesc: 'BOOTHをはじめとした各種プラットフォームで、購入してすぐに使える3Dモデルを販売しています。VRChat向けのアクセサリー・装飾品を中心に、既存アバターにそのまま組み込める即戦力アイテムを継続的に制作。軽さにもこだわり、購入後すぐにワールドで使える完成度を意識しています。',
   };
   let aLoggedIn = false;
 
@@ -390,6 +391,39 @@
     }
   }
 
+  // Googleログイン。書きこめるかどうかは Firestore のルール（firebase/firestore.rules）が決める。
+  // admin/check は管理者だけが読めるので、読めたら管理者と判断できる。
+  async function doGoogleLogin() {
+    const errEl = document.getElementById('aErr');
+    const btn = document.getElementById('aGoogleBtn');
+    const auth = getAuth(fbApp);
+    errEl.style.display = 'none';
+    btn.disabled = true;
+    try {
+      const { user } = await signInWithPopup(auth, new GoogleAuthProvider());
+      try {
+        await getDoc(doc(db, 'admin', 'check'));
+      } catch(e) {
+        await signOut(auth);
+        errEl.textContent = e.code === 'permission-denied'
+          ? `${user.email} には管理者の権限がありません。Firestore のルールを確認してください。`
+          : '権限を確認できませんでした。ネットワークを確認してください。';
+        errEl.style.display = 'block';
+        return;
+      }
+      aLoggedIn = true;
+      showAPanel();
+    } catch(e) {
+      if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') return;
+      console.error('google login error', e);
+      errEl.textContent = 'Googleでログインできませんでした（' + (e.code || e.message) + '）';
+      errEl.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  document.getElementById('aGoogleBtn').addEventListener('click', doGoogleLogin);
   document.getElementById('aLoginBtn').addEventListener('click', doALogin);
   document.getElementById('aPass').addEventListener('keydown', e => { if (e.key === 'Enter') doALogin(); });
   document.getElementById('aCloseBtn').addEventListener('click', closeAdminOverlay);
@@ -448,7 +482,7 @@
       <div class="a-post-item">
         <div class="a-post-info">
           <div class="a-post-title">${esc(p.title)}</div>
-          <div class="a-post-meta">${CAT_LABELS[p.cat]} · ${fmtDateTime(p.date)}</div>
+          <div class="a-post-meta">${esc(CAT_LABELS[p.cat] || 'その他')} · ${fmtDateTime(p.date)}</div>
         </div>
         <div class="a-post-actions">
           <button class="a-btn-edit" data-id="${p.id}">編集</button>
@@ -516,10 +550,9 @@
     set('meta-rep', c.metaRep);
     set('join-lead-text', c.joinLead);
     set('join-body-text', c.join);
-    const setHTML = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
-    setHTML('svc-script-desc', c.svcScriptDesc);
-    setHTML('svc-3d-desc', c.svc3dDesc);
-    setHTML('svc-booth-desc', c.svcBoothDesc);
+    set('svc-script-desc', c.svcScriptDesc);
+    set('svc-3d-desc', c.svc3dDesc);
+    set('svc-booth-desc', c.svcBoothDesc);
     set('svc-recruit-title-projects', c.svcRecruitTitle);
     set('svc-recruit-body-projects', c.svcRecruitBody);
   }
