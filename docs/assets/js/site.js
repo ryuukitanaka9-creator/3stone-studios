@@ -15,8 +15,5 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(fals
 export const links = loadLinks();
 links.then(l => {
   const url = httpUrl(l.youtubeChannel);
-  if (!url) return;
-  const a = document.getElementById('youtube');
-  a.href = url;
-  a.hidden = false;
+  if (url) document.getElementById('youtube').href = url; // 空のときはHTMLのチャンネルのまま
 });

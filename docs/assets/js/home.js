@@ -2,7 +2,7 @@ import { collection, getDocs, orderBy, query } from 'https://www.gstatic.com/fir
 import { db } from './firebase.js';
 import { startOpening } from './opening.js';
 import { links } from './site.js';
-import { fmtDate, youtubeId } from './utils.js';
+import { fmtDate, HIDDEN_NEWS, youtubeId } from './utils.js';
 
 // 以前の管理画面の場所（/#admin）から来たら、新しい場所へ
 if (location.hash === '#admin') location.replace('/admin/');
@@ -45,7 +45,7 @@ function item(post) {
 async function loadNews() {
   try {
     const snap = await getDocs(query(collection(db, 'news'), orderBy('date', 'desc')));
-    const posts = snap.docs.map(d => d.data());
+    const posts = snap.docs.filter(d => !HIDDEN_NEWS.has(d.id)).map(d => d.data());
     if (!posts.length) { list.innerHTML = '<li>まだニュースはありません。</li>'; return; }
     list.replaceChildren(...posts.slice(0, FIRST).map(item));
     more.hidden = posts.length <= FIRST;

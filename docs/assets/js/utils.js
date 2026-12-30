@@ -8,6 +8,13 @@ export function fmtDate(iso) {
   return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}`;
 }
 
+/** データベースには残し、サイトには出さないニュース（城戸賞の3件）。管理画面には「非表示」と出る */
+export const HIDDEN_NEWS = new Set([
+  '5xGHcnFEc5InRbYN9sQ9', // 2026-08-06
+  'wuWSBh7Hiwr04BEe9Eb3', // 2026-06-24
+  'g0Q7BRHIqrBX9l09M1Jn', // 2026-05-21
+]);
+
 /** http(s) のURLだけを通す。それ以外（javascript: など）は '' */
 export function httpUrl(s) {
   try {

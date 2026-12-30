@@ -1,7 +1,7 @@
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js';
 import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, orderBy, query, setDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js';
 import { app, db, linksDoc } from './firebase.js';
-import { fmtDate, httpUrl, youtubeId } from './utils.js';
+import { fmtDate, HIDDEN_NEWS, httpUrl, youtubeId } from './utils.js';
 
 const $ = id => document.getElementById(id);
 const auth = getAuth(app);
@@ -91,7 +91,7 @@ function row(d) {
   const p = d.data();
   const li = document.createElement('li');
   const text = document.createElement('span');
-  text.textContent = `${fmtDate(p.date)}　${p.title}`;
+  text.textContent = `${fmtDate(p.date)}　${p.title}${HIDDEN_NEWS.has(d.id) ? '（サイトでは非表示）' : ''}`;
   const edit = document.createElement('button');
   edit.textContent = '編集';
   edit.addEventListener('click', () => {
