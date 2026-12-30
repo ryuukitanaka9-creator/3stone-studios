@@ -39,7 +39,7 @@ nav a[aria-current] { color: var(--go); }
 
 /* トップ：オープニング映像 */
 .opening { position: relative; height: 100vh; height: 100svh; margin-top: -65px; background: #000; overflow: hidden; }
-.opening video { height: 100%; object-fit: cover; }
+.opening video, .opening .anim { height: 100%; object-fit: cover; }
 .opening::after { content: ""; position: absolute; inset: auto 0 0; height: 16%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 /* 自動再生が止められたときだけ、最後のロゴの絵を出す */
 .opening.stopped { background: #000 url(/assets/img/opening-last.jpg) 50% 50% / cover; }
@@ -93,7 +93,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* 荷風異聞録のページ */
 .hero { position: relative; display: grid; min-height: min(calc(100svh - 65px), 62vw); }
-.hero > img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 20% 50%; }
+.hero > img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 100% 50%; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 30%, #0b101bcc 62%), linear-gradient(transparent 75%, var(--bg)); }
 .hero .in { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; padding-block: 48px; }
 .hero .in > div { grid-column: 2; display: grid; gap: 20px; justify-items: start; }
@@ -134,7 +134,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .who img { grid-row: 1/3; }
   .who h3 { align-self: end; margin: 0; }
   .hero { display: block; min-height: 0; }
-  .hero > img { position: static; height: 74vw; object-position: 22% 50%; }
+  .hero > img { position: static; height: 74vw; object-position: 39% 50%; }
   .hero::after { inset: 0 0 auto; height: 74vw; background: linear-gradient(transparent 60%, var(--bg)); }
   .hero .in { display: block; padding-block: 8px 56px; }
 }
@@ -142,7 +142,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-aspect-ratio: 13/10) {
   .opening { height: auto; padding-top: 72px; background: var(--bg); }
   .opening.stopped { background: var(--bg) url(/assets/img/opening-last.jpg) 50% 100% / auto calc(100% - 72px) no-repeat; }
-  .opening video { height: auto; aspect-ratio: 27/20; }
+  .opening video, .opening .anim { height: auto; aspect-ratio: 27/20; }
   .opening::before { content: ""; position: absolute; z-index: 1; inset: 71px 0 auto; height: 15vw; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
   .opening::after { height: 15vw; }
   .replay { top: 72px; }
