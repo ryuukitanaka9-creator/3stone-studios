@@ -5,7 +5,7 @@ process.env.TZ = 'Asia/Tokyo';
 
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { fmtDate, fmtDateTime, esc, escUrl, hashPass } from '../docs/assets/js/utils.js';
+import { fmtDate, httpUrl, youtubeId } from '../docs/assets/js/utils.js';
 
 describe('fmtDate', () => {
   test('formats as YYYY.MM.DD with zero padding', () => {
@@ -37,91 +37,38 @@ describe('fmtDate', () => {
   });
 });
 
-describe('fmtDateTime', () => {
-  test('formats as YYYY.MM.DD HH:mm with zero padding', () => {
-    assert.equal(fmtDateTime('2026-03-05T07:04:00+09:00'), '2026.03.05 07:04');
+describe('httpUrl', () => {
+  test('allows http and https URLs', () => {
+    assert.equal(httpUrl('https://example.com/a?b=1'), 'https://example.com/a?b=1');
+    assert.equal(httpUrl(' HTTP://EXAMPLE.com '), 'http://example.com/');
   });
 
-  test('uses 24-hour time and drops seconds', () => {
-    assert.equal(fmtDateTime('2026-11-20T23:59:59+09:00'), '2026.11.20 23:59');
-    assert.equal(fmtDateTime('2026-11-20T00:00:30+09:00'), '2026.11.20 00:00');
-  });
-
-  test('converts UTC to JST across the year boundary', () => {
-    assert.equal(fmtDateTime('2026-12-31T15:30:00.000Z'), '2027.01.01 00:30');
-  });
-
-  test('date part matches fmtDate', () => {
-    const iso = '2026-08-15T21:10:00.000Z';
-    assert.ok(fmtDateTime(iso).startsWith(fmtDate(iso) + ' '));
+  test('blocks other schemes, relative paths and empty values', () => {
+    for (const s of ['javascript:alert(1)', 'data:text/html,x', 'ftp://example.com', '/kafu/', 'example.com', '', null, undefined]) {
+      assert.equal(httpUrl(s), '');
+    }
   });
 });
 
-describe('esc', () => {
-  test('escapes all HTML-special characters', () => {
-    assert.equal(esc(`<a href="x" title='y'>&</a>`),
-      '&lt;a href=&quot;x&quot; title=&#39;y&#39;&gt;&amp;&lt;/a&gt;');
+describe('youtubeId', () => {
+  const id = 'dQw4w9WgXcQ';
+  test('reads the ID from every common YouTube URL form', () => {
+    for (const s of [
+      `https://www.youtube.com/watch?v=${id}`,
+      `https://www.youtube.com/watch?app=desktop&v=${id}&t=10s`,
+      `https://m.youtube.com/watch?v=${id}`,
+      `https://youtu.be/${id}?si=abc`,
+      `https://www.youtube.com/shorts/${id}`,
+      `https://www.youtube.com/live/${id}?feature=share`,
+      `https://www.youtube-nocookie.com/embed/${id}`,
+    ]) assert.equal(youtubeId(s), id, s);
   });
 
-  test('escapes & first so entities are not double-escaped incorrectly', () => {
-    assert.equal(esc('&lt;'), '&amp;lt;');
-  });
-
-  test('leaves plain and Japanese text unchanged', () => {
-    assert.equal(esc(''), '');
-    assert.equal(esc('3 Stone Studios の新作'), '3 Stone Studios の新作');
-  });
-
-  test('throws on non-string input (callers must pass strings)', () => {
-    assert.throws(() => esc(undefined), TypeError);
-  });
-});
-
-describe('escUrl', () => {
-  test('allows http and https URLs (case-insensitive)', () => {
-    assert.equal(escUrl('https://example.com/a.png'), 'https://example.com/a.png');
-    assert.equal(escUrl('http://example.com'), 'http://example.com');
-    assert.equal(escUrl('HTTPS://EXAMPLE.COM'), 'HTTPS://EXAMPLE.COM');
-  });
-
-  test('allows root-relative paths', () => {
-    assert.equal(escUrl('/booth-ad.jpg'), '/booth-ad.jpg');
-  });
-
-  test('makes bare relative paths root-relative', () => {
-    assert.equal(escUrl('product-cyber-sword.jpg'), '/product-cyber-sword.jpg');
-  });
-
-  test('escapes HTML inside allowed URLs', () => {
-    assert.equal(escUrl('https://x.com/?a=1&b="2"'), 'https://x.com/?a=1&amp;b=&quot;2&quot;');
-  });
-
-  test('blocks dangerous or unknown schemes', () => {
-    assert.equal(escUrl('javascript:alert(1)'), '');
-    assert.equal(escUrl('JavaScript:alert(1)'), '');
-    assert.equal(escUrl('data:text/html,<script>alert(1)</script>'), '');
-    assert.equal(escUrl('vbscript:msgbox(1)'), '');
-    assert.equal(escUrl('ftp://example.com/file'), '');
-  });
-
-  test('returns empty string for empty, null or undefined', () => {
-    assert.equal(escUrl(''), '');
-    assert.equal(escUrl(null), '');
-    assert.equal(escUrl(undefined), '');
-  });
-});
-
-describe('hashPass', () => {
-  test('returns the SHA-256 hex digest', async () => {
-    assert.equal(await hashPass(''),
-      'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
-    assert.equal(await hashPass('abc'),
-      'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
-  });
-
-  test('hashes UTF-8 (Japanese) input', async () => {
-    const out = await hashPass('パスワード');
-    assert.match(out, /^[0-9a-f]{64}$/);
-    assert.notEqual(out, await hashPass('password'));
+  test('returns empty string for anything else', () => {
+    for (const s of [
+      '', null, id, 'https://www.youtube.com/@3stonestudios', 'https://www.youtube.com/watch',
+      `https://example.com/watch?v=${id}`, `https://youtube.com.evil.example/watch?v=${id}`,
+      'https://youtu.be/"><script>', 'https://www.youtube.com/watch?v=short',
+    ]) assert.equal(youtubeId(s), '', String(s));
   });
 });

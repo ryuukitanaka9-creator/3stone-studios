@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理画面 | 3 Stone Studios</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b110c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.admin { max-width: 800px; padding-block: 48px; }
+.admin form, .admin section { margin-top: 40px; }
+.admin h2 { font-size: 26px; }
+.admin .links, .admin .quiet { margin-top: 0; }
+#login { display: grid; gap: 20px; justify-items: start; }
+.bad { color: #ffb4a6; }
+#posts { list-style: none; padding: 0; }
+#posts li { display: flex; gap: 8px 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+#posts span { flex: 1; }
+#posts button { min-height: 44px; padding: 0 14px; background: none; border: 1px solid var(--field); border-radius: 3px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="in admin">
+  <h1>管理画面</h1>
+
+  <section id="login">
+    <p>ニュースとリンクを編集できます。</p>
+    <button class="btn" id="google">Googleでログイン</button>
+    <p id="loginMsg" role="alert"></p>
+  </section>
+
+  <div id="panel" hidden>
+    <form id="links">
+      <h2>リンク</h2>
+      <p class="dim">本編のURLを入れて保存すると、サイトに「本編を見る」と動画が出ます。空にすると「近日公開」に戻ります。</p>
+      <label>荷風異聞録の本編（YouTube）<input id="youtubeFilm" type="url" placeholder="https://www.youtube.com/watch?v=…"></label>
+      <label>YouTubeチャンネル<input id="youtubeChannel" type="url" placeholder="https://www.youtube.com/@…"></label>
+      <label>脚本の冒頭10ページ（空なら今のPDFのまま）<input id="scriptPdf" type="url" placeholder="https://drive.google.com/…"></label>
+      <button class="btn" id="saveLinks">保存する</button>
+      <p id="linksMsg" role="status"></p>
+    </form>
+
+    <form id="post">
+      <h2 id="postTitle">新しいニュースを書く</h2>
+      <label>題名<input id="title" required></label>
+      <label>本文<textarea id="body" rows="7" required></textarea></label>
+      <div class="links"><button class="btn" id="savePost">投稿する</button><button class="quiet" id="cancel" type="button" hidden>やめる</button></div>
+      <p id="postMsg" role="status"></p>
+    </form>
+
+    <section>
+      <h2>これまでのニュース</h2>
+      <ul id="posts"></ul>
+    </section>
+    <button class="quiet" id="logout">ログアウト</button>
+  </div>
+</main>
+<script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

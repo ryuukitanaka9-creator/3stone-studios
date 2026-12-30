@@ -1,38 +1,35 @@
-// Pure helper functions shared by main.js.
-// No DOM or Firebase dependencies, so they can be unit tested in Node (see test/).
+// 画面にもFirebaseにも依存しない小さな関数。Nodeで単体テストできる（test/）。
 
 const pad2 = n => String(n).padStart(2, '0');
 
-/** ISO string -> "YYYY.MM.DD" in the viewer's local time zone. */
+/** ISO文字列 -> "YYYY.MM.DD"（見ている人のタイムゾーン） */
 export function fmtDate(iso) {
   const d = new Date(iso);
   return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}`;
 }
 
-/** ISO string -> "YYYY.MM.DD HH:mm" in the viewer's local time zone. */
-export function fmtDateTime(iso) {
-  const d = new Date(iso);
-  return `${fmtDate(iso)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+/** http(s) のURLだけを通す。それ以外（javascript: など）は '' */
+export function httpUrl(s) {
+  try {
+    const u = new URL(String(s || '').trim());
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
+  } catch {
+    return '';
+  }
 }
 
-/** Escape a string for safe use in HTML text and attribute values. */
-export function esc(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
-
-/**
- * Allow only http(s) URLs and site paths; return '' for anything else
- * (e.g. javascript:, data:). Bare relative paths are made root-relative.
- */
-export function escUrl(s) {
-  s = s || '';
-  if (/^(https?:\/\/|\/)/i.test(s)) return esc(s);
-  if (s && !s.includes(':')) return esc('/' + s);
-  return '';
-}
-
-/** SHA-256 hex digest of a string (Web Crypto; also available in Node 20+). */
-export async function hashPass(str) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+/** YouTubeのURLから動画IDを取り出す。YouTubeでない、IDがない場合は '' */
+export function youtubeId(s) {
+  const href = httpUrl(s);
+  if (!href) return '';
+  const u = new URL(href);
+  const host = u.hostname.replace(/^(www|m)\./, '');
+  let id = '';
+  if (host === 'youtu.be') id = u.pathname.split('/')[1];
+  else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    id = u.pathname === '/watch'
+      ? u.searchParams.get('v')
+      : (u.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/) || [])[1];
+  }
+  return /^[\w-]{11}$/.test(id || '') ? id : '';
 }
