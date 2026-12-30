@@ -1,11 +1,8 @@
 import { links } from './site.js';
-import { httpUrl, youtubeId } from './utils.js';
+import { youtubeId } from './utils.js';
 
 /* ─── 本編 ─── */
 links.then(l => {
-  const pdf = httpUrl(l.scriptPdf);
-  if (pdf) document.getElementById('script').href = pdf;
-
   const id = youtubeId(l.youtubeFilm);
   if (!id) return;
   document.getElementById('soon').hidden = true;

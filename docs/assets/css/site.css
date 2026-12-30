@@ -67,7 +67,6 @@ nav a[aria-current] { color: var(--go); }
 .goods a:first-child img { aspect-ratio: 3/2; }
 .goods a:first-child h3 { font-size: 28px; margin: 0 0 8px; }
 .goods a:first-child p { font-size: 16px; }
-.order { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; }
 
 /* トップ：ニュース、スタジオ、お問い合わせ */
 .news { list-style: none; margin: 0; padding: 0; }

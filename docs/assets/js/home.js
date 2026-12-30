@@ -65,10 +65,6 @@ loadNews();
 const MAIL = 'ryukitanaka3@gmail.com';
 const topic = document.getElementById('topic');
 document.querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click', () => { topic.value = a.dataset.topic; }));
-if (location.hash === '#contact-film') {
-  topic.value = '映画化への協力';
-  document.getElementById('contact').scrollIntoView();
-}
 document.getElementById('contactForm').addEventListener('submit', e => {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();

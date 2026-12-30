@@ -46,7 +46,6 @@ $('logout').addEventListener('click', () => signOut(auth));
 const FIELDS = {
   youtubeFilm: { ok: v => youtubeId(v), msg: '本編のURLが、YouTubeの動画のURLではないようです。' },
   youtubeChannel: { ok: v => httpUrl(v), msg: 'チャンネルのURLは https:// から入れてください。' },
-  scriptPdf: { ok: v => httpUrl(v), msg: '脚本PDFのURLは https:// から入れてください。' },
 };
 async function loadLinkFields() {
   $('saveLinks').disabled = true;
