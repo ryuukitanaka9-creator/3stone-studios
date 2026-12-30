@@ -1,5 +1,6 @@
 import { collection, getDocs, orderBy, query } from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js';
 import { db } from './firebase.js';
+import { startOpening } from './opening.js';
 import { links } from './site.js';
 import { fmtDate, youtubeId } from './utils.js';
 
@@ -7,19 +8,11 @@ import { fmtDate, youtubeId } from './utils.js';
 if (location.hash === '#admin') location.replace('/admin/');
 
 /* ─── オープニング映像 ─── */
-const opening = document.getElementById('opening');
 const header = document.querySelector('header');
 new IntersectionObserver(([e]) => header.classList.toggle('over', e.isIntersecting), { rootMargin: '-72px 0px 0px' })
   .observe(document.querySelector('.opening'));
 
-// 動きを減らす設定のときと、自動再生が止められたときは、最後のロゴの場面を出す
-const showLogo = () => {
-  opening.pause();
-  const seek = () => { opening.currentTime = Math.max(0, opening.duration - 0.05); };
-  if (opening.readyState >= 1) seek(); else opening.addEventListener('loadedmetadata', seek, { once: true });
-};
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) showLogo();
-else opening.play().catch(e => { if (e.name === 'NotAllowedError') showLogo(); });
+startOpening(document.getElementById('opening'), document.getElementById('openingPlay'));
 
 /* ─── 作品のボタン ─── */
 links.then(l => {

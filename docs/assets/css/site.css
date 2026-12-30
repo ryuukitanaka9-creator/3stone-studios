@@ -41,6 +41,10 @@ nav a[aria-current] { color: var(--go); }
 .opening { position: relative; height: 100vh; height: 100svh; margin-top: -65px; background: #000; overflow: hidden; }
 .opening video { height: 100%; object-fit: cover; }
 .opening::after { content: ""; position: absolute; inset: auto 0 0; height: 16%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+/* 自動再生が止められたときだけ、最後のロゴの絵を出す */
+.opening.stopped { background: #000 url(/assets/img/opening-last.jpg) 50% 50% / cover; }
+.opening.stopped video { visibility: hidden; }
+.replay { position: absolute; z-index: 1; inset: 0; margin: auto; width: 88px; height: 88px; padding: 0; background: none; border: 0; border-radius: 50%; }
 .down { position: absolute; z-index: 1; left: 50%; bottom: 12px; translate: -50%; display: grid; place-items: center; width: 48px; height: 48px; }
 .down svg { width: 28px; height: 28px; }
 .lead { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 56px; align-items: center; padding-block: clamp(48px, 7vw, 96px); }
@@ -137,9 +141,13 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 /* 縦長の画面：石が切れないように映像を横幅に合わせ、上下を闇に溶かして見出しまで1画面に入れる */
 @media (max-aspect-ratio: 13/10) {
-  .opening { height: auto; padding-top: 72px; background: linear-gradient(#0a0f0b, var(--bg)); }
-  .opening video { height: auto; aspect-ratio: 27/20; mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent); }
-  .opening::after, .down { display: none; }
+  .opening { height: auto; padding-top: 72px; background: var(--bg); }
+  .opening.stopped { background: var(--bg) url(/assets/img/opening-last.jpg) 50% 100% / auto calc(100% - 72px) no-repeat; }
+  .opening video { height: auto; aspect-ratio: 27/20; }
+  .opening::before { content: ""; position: absolute; z-index: 1; inset: 71px 0 auto; height: 15vw; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .opening::after { height: 15vw; }
+  .replay { top: 72px; }
+  .down { display: none; }
   .lead { padding-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
