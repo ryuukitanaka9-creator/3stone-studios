@@ -19,7 +19,7 @@
 ## 管理画面でできること
 
 - ニュースの投稿、編集、削除（`news`）
-- 荷風異聞録の本編、YouTubeチャンネルのURL（`config/links`）。チャンネルは、空なら HTML に書いた `@3stonestudios_jp` のままです。本編のURLを入れると、サイトに「本編を見る」と動画が出ます
+- 荷風異聞録の本編、YouTubeチャンネルのURL（`config/links`）。チャンネルは、空なら HTML に書いた `@3stonestudios_jp` のままです。本編のURLは、空なら `docs/assets/js/firebase.js` の `FILM_URL` を使います。URLが入ると、サイトに「本編を見る」と動画が出ます
 
 書きこめるのは、Googleでログインした管理者だけです。ルールを変えたら、Firebaseコンソールに手動で貼って公開します。このリポジトリは公開なので、メールアドレスは `ADMIN_EMAIL` のままコミットし、貼るときに置きかえてください。
 

@@ -16,13 +16,18 @@ initializeAppCheck(app, {
   isTokenAutoRefreshEnabled: true,
 });
 
+// 荷風異聞録の本編のURL。公開が決まったらここに入れる（空の間は「近日公開」）。
+// 管理画面で別のURLを入れると、そちらが優先される。
+export const FILM_URL = '';
+
 // 管理画面で入れるリンク。空のときの表示は各ページで決める。
 export const linksDoc = doc(db, 'config', 'links');
 export async function loadLinks() {
   try {
-    return (await getDoc(linksDoc)).data() || {};
+    const saved = (await getDoc(linksDoc)).data() || {};
+    return { ...saved, youtubeFilm: saved.youtubeFilm || FILM_URL };
   } catch (e) {
     console.warn('links load failed', e);
-    return {};
+    return { youtubeFilm: FILM_URL };
   }
 }
