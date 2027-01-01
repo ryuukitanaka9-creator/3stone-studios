@@ -2,428 +2,136 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="3 Stone Studiosは、VRChat向け3Dモデルの制作・販売をBOOTHにて展開するクリエイティブスタジオ。3Dモデリング受注やオリジナル映画脚本制作も手がけています。">
-<!-- OGP -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Stone Studios | アニメーションスタジオ</title>
+<meta name="description" content="オリジナルのアニメーションをつくるスタジオ、3 Stone Studios。短編アニメーション『荷風異聞録』を制作しています。VRChat向け3Dアクセサリーの販売と、モデリング制作も行っています。">
+<link rel="canonical" href="https://3stonestudios.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="3 Stone Studios">
-<meta property="og:description" content="VRChat向け3Dモデルの制作・販売をBOOTHにて展開するクリエイティブスタジオ。3Dモデリング受注やオリジナル映画脚本制作も手がけています。">
-<meta property="og:url" content="https://3stonestudios.com">
-<meta property="og:image" content="https://3stonestudios.com/3ss-logo.jpg">
 <meta property="og:site_name" content="3 Stone Studios">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="3 Stone Studios">
-<meta name="twitter:description" content="VRChat向け3Dモデルの制作・販売をBOOTHにて展開するクリエイティブスタジオ。3Dモデリング受注やオリジナル映画脚本制作も手がけています。">
-<meta name="twitter:image" content="https://3stonestudios.com/3ss-logo.jpg">
-<title>3 Stone Studios</title>
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="3 Stone Studios | アニメーションスタジオ">
+<meta property="og:description" content="オリジナルのアニメーションをつくるスタジオ、3 Stone Studios。短編アニメーション『荷風異聞録』を制作しています。VRChat向け3Dアクセサリーの販売と、モデリング制作も行っています。">
+<meta property="og:url" content="https://3stonestudios.com/">
+<meta property="og:image" content="https://3stonestudios.com/assets/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="夜の森の草の上に並ぶ、三つの緑の石のロゴ">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b110c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.gstatic.com">
-<link rel="preconnect" href="https://firestore.googleapis.com">
-<link rel="preload" as="image" href="/3ss-logo.jpg" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="canonical" href="https://3stonestudios.com/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "3 Stone Studios",
   "alternateName": "3SS",
-  "url": "https://3stonestudios.com",
-  "logo": "https://3stonestudios.com/3ss-logo.jpg",
-  "description": "VRChat向け3Dモデルの制作・販売をBOOTHにて展開するクリエイティブスタジオ。3Dモデリング受注やオリジナル映画脚本制作も手がけています。",
-  "sameAs": [
-    "https://3stonestudios.booth.pm/"
-  ]
+  "url": "https://3stonestudios.com/",
+  "logo": "https://3stonestudios.com/favicon-192x192.png",
+  "foundingDate": "2025-09-01",
+  "sameAs": ["https://www.youtube.com/@3stonestudios_jp", "https://3stonestudios.booth.pm/"]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">本文へ</a>
+<header class="over"><div class="in">
+  <a class="name" href="/"><img src="/assets/img/mark.png" alt="" width="40" height="40">3 Stone Studios</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
+  <nav id="nav" aria-label="メイン">
+    <a href="/kafu/">荷風異聞録</a>
+    <a href="#goods">3Dアクセサリー</a>
+    <a href="#modeling">モデリング制作</a>
+    <a href="#news">ニュース</a>
+    <a href="#contact">お問い合わせ</a>
+  </nav>
+</div></header>
+<main id="main">
 
-<div class="cursor" id="cursor"></div>
-
-<!-- ─── NAV ─── -->
-<nav id="nav">
-  <a href="#" class="nav-logo">3<span class="dot">●</span>STONE STUDIOS</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#news">News</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#join">Join Us</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li class="nav-mobile-only"><a href="https://3stonestudios.booth.pm/" target="_blank" rel="noopener">BOOTH</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="https://3stonestudios.booth.pm/" class="nav-booth-btn" target="_blank" rel="noopener">BOOTH</a>
-    <button class="hamburger" id="hamburger" aria-label="メニューを開く">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<!-- ─── HERO SLIDER ─── -->
-<section class="hero-slider-section" id="heroSliderSection">
-  <div class="hero-slider-track" id="heroSliderTrack">
-    <div class="hero-slider-empty" id="heroSliderEmpty" style="display:none">
-      <span>管理画面から画像を追加してください</span>
-    </div>
-  </div>
-  <button class="slider-arrow slider-prev" id="heroSliderPrev" aria-label="前へ" style="display:none">&#8592;</button>
-  <button class="slider-arrow slider-next" id="heroSliderNext" aria-label="次へ" style="display:none">&#8594;</button>
-  <div class="slider-dots" id="heroSliderDots"></div>
+<section class="opening" aria-label="オープニング映像">
+  <video id="opening" data-anim="/assets/video/opening.webp" data-anim-tall="/assets/video/opening-tall.webp" muted playsinline autoplay preload="auto" aria-label="夜の森に三つの緑の石が転がってきて、ひとつのロゴになる映像">
+    <source src="/assets/video/opening-tall.mp4" type="video/mp4" media="(max-aspect-ratio: 13/10)">
+    <source src="/assets/video/opening.mp4" type="video/mp4">
+  </video>
+  <button class="replay" id="openingPlay" hidden aria-label="オープニング映像を再生する"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#0b110cb3" stroke="#eef1e6" stroke-width="2"/><path d="M34 27l25 15-25 15z" fill="#eef1e6"/></svg></button>
+  <a class="down" href="#lead" aria-label="下へ進む"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10l9 9 9-9"/></svg></a>
 </section>
 
-<!-- ─── MARQUEE ─── -->
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span>3D MODELING</span><span class="marquee-dot">✦</span>
-    <span>BOOTH SHOP</span><span class="marquee-dot">✦</span>
-    <span>ORIGINAL MODELS</span><span class="marquee-dot">✦</span>
-    <span>FILM SCRIPT</span><span class="marquee-dot">✦</span>
-    <span>CHARACTER DESIGN</span><span class="marquee-dot">✦</span>
-    <span>VISUAL STORYTELLING</span><span class="marquee-dot">✦</span>
-    <span>石の上にも３年</span><span class="marquee-dot">✦</span>
-    <span>3D MODELING</span><span class="marquee-dot">✦</span>
-    <span>BOOTH SHOP</span><span class="marquee-dot">✦</span>
-    <span>ORIGINAL MODELS</span><span class="marquee-dot">✦</span>
-    <span>FILM SCRIPT</span><span class="marquee-dot">✦</span>
-    <span>CHARACTER DESIGN</span><span class="marquee-dot">✦</span>
-    <span>VISUAL STORYTELLING</span><span class="marquee-dot">✦</span>
-    <span>石の上にも３年</span><span class="marquee-dot">✦</span>
-  </div>
+<div class="in lead" id="lead">
+  <h1>物語を、かたちにする。</h1>
+  <p>3 Stone Studios は、オリジナルのアニメーションをつくるスタジオです。</p>
 </div>
 
-<!-- ─── NEWS ─── -->
-<section class="news" id="news">
-  <h2 class="section-title reveal">NEWS &amp; UPDATES</h2>
-  <div class="split-layout reveal">
-    <div class="split-nav">
-      <button class="split-nav-item active" data-cat="all">すべて</button>
-      <button class="split-nav-item" data-cat="production">制作</button>
-      <button class="split-nav-item" data-cat="daily">日常</button>
-      <button class="split-nav-item" data-cat="achievement">実績</button>
-      <button class="split-nav-item" data-cat="film">映画</button>
-      <button class="split-nav-item" data-cat="other">その他</button>
-    </div>
-    <div class="split-list" id="newsGrid">
-      <p class="news-empty" id="newsEmpty">まだ投稿がありません。</p>
+<section class="work film">
+  <div class="pic"><img src="/assets/img/machi.jpg" alt="提灯の並ぶ夜の都を歩く、荷風と寅之助" width="1280" height="532"></div>
+  <div class="in over">
+    <h2><img class="logo" src="/assets/img/logo.webp" alt="荷風異聞録" width="1100" height="348"></h2>
+    <div class="row">
+      <p>死者の都、峠美。森番の荷風は、少年・寅之助と静かに暮らしていた。<br>森に、白い虎が出るまでは。</p>
+      <a class="btn" id="filmLink" href="/kafu/">作品を見る</a>
     </div>
   </div>
 </section>
 
-<!-- ─── SERVICES ─── -->
-<section class="services" id="services">
-  <h2 class="section-title reveal">SERVICES</h2>
-
-  <div class="split-layout reveal">
-    <div class="split-nav">
-      <a class="split-nav-item" href="#svc-booth">3Dモデル販売</a>
-      <a class="split-nav-item" href="#svc-3d">3Dモデリング受注</a>
-    </div>
-    <div class="split-list">
-      <div class="split-row" id="svc-booth">
-        <h3 class="split-title">3Dモデル販売</h3>
-        <p id="svc-booth-desc">BOOTHをはじめとした各種プラットフォームで、購入してすぐに使える3Dモデルを販売しています。VRChat向けのアクセサリー・装飾品を中心に、既存アバターにそのまま組み込める即戦力アイテムを継続的に制作。軽さにもこだわり、購入後すぐにワールドで使える完成度を意識しています。</p>
-        <div class="service-product-grid">
-          <a class="service-product-item" href="https://3stonestudios.booth.pm/" target="_blank" rel="noopener">
-            <img src="/product-cyber-hud-vision.jpg" alt="Cyber HUD Vision" loading="lazy">
-          </a>
-          <a class="service-product-item" href="https://3stonestudios.booth.pm/" target="_blank" rel="noopener">
-            <img src="/product-cyber-hud-vision-2.jpg" alt="Cyber HUD Vision II" loading="lazy">
-          </a>
-          <a class="service-product-item" href="https://3stonestudios.booth.pm/" target="_blank" rel="noopener">
-            <img src="/product-cyber-headphone.jpg" alt="Cyber Headphone" loading="lazy">
-          </a>
-          <a class="service-product-item" href="https://3stonestudios.booth.pm/" target="_blank" rel="noopener">
-            <img src="/product-cyber-sword.jpg" alt="3SS Cyber Sword" loading="lazy">
-          </a>
-        </div>
-        <a href="https://3stonestudios.booth.pm/" class="btn btn-primary" target="_blank" rel="noopener" style="display:inline-block;margin-top:1rem">BOOTHショップを見る →</a>
-      </div>
-      <div class="split-row" id="svc-3d">
-        <h3 class="split-title">3Dモデリング受注</h3>
-        <p id="svc-3d-desc">VRC用のモデリングはもちろん、家・ワールド用の小物、VRCに関係のないものまで、Blenderで作れるものなら何でも対応可能です。料金は内容によって変わるため要相談。参考画像や簡単な雰囲気の説明だけでもお気軽にご相談ください。ご希望のイメージ・用途に沿って制作します。</p>
-        <div class="join-steps">
-          <div class="join-step">
-            <span class="join-step-num">1</span>
-            <span class="join-step-text"><strong>ご相談</strong>VRC用アバターから家・小物まで、作りたいものをお気軽にご相談ください</span>
-          </div>
-          <div class="join-step">
-            <span class="join-step-num">2</span>
-            <span class="join-step-text"><strong>すり合わせ</strong>ご希望のイメージ・用途・ご予算感を確認しながら制作内容を決定</span>
-          </div>
-          <div class="join-step">
-            <span class="join-step-num">3</span>
-            <span class="join-step-text"><strong>制作・納品</strong>ご希望に沿った形で制作し、データを納品します</span>
-          </div>
-        </div>
-        <a href="#contact" class="btn btn-primary" style="margin-top:1.5rem;display:inline-block">ご相談・お問い合わせ →</a>
-      </div>
-    </div>
+<section class="band" id="goods"><div class="in">
+  <h2>3Dアクセサリー</h2>
+  <p class="dim">アニメーションのほかに、VRChatで使えるサイバー系アクセサリーもつくっています。BOOTHで販売中です。</p>
+  <div class="goods">
+    <a href="https://3stonestudios.booth.pm/items/8878940"><img src="/assets/img/spectra.jpg" alt="CYBER SPECTRAの商品画像" width="1200" height="800" loading="lazy"><div><h3>CYBER SPECTRA</h3><p>青と紫に光るレンズのサイバーグラス。</p></div></a>
+    <a href="https://3stonestudios.booth.pm/items/8738328"><img src="/assets/img/hud2.jpg" alt="Cyber HUD Vision Ⅱの商品画像" width="800" height="640" loading="lazy"><div><h3>Cyber HUD Vision Ⅱ</h3><p>緑に光る、大きなレンズのバイザー。</p></div></a>
+    <a href="https://3stonestudios.booth.pm/items/8582595"><img src="/assets/img/headphone.jpg" alt="Cyber Headphoneの商品画像" width="800" height="640" loading="lazy"><div><h3>Cyber Headphone</h3><p>猫耳のついたヘッドホン。</p></div></a>
+    <a href="https://3stonestudios.booth.pm/items/8623928"><img src="/assets/img/sword.jpg" alt="3SS Cyber Swordの商品画像" width="900" height="507" loading="lazy"><div><h3>3SS Cyber Sword</h3><p>青く光る刃の剣。</p></div></a>
   </div>
+  <p style="margin-top:36px"><a href="https://3stonestudios.booth.pm/">BOOTHで全商品を見る</a></p>
+</div></section>
 
-</section>
-
-<!-- ─── WORKS ─── -->
-<section class="works" id="projects">
-  <h2 class="section-title reveal">PROJECTS</h2>
-
-  <div class="split-layout reveal">
-    <div class="split-nav">
-      <a class="split-nav-item" href="#svc-script">オリジナル脚本制作</a>
-    </div>
-    <div class="split-list">
-      <div class="split-row" id="svc-script">
-        <h3 class="split-title">オリジナル脚本制作</h3>
-        <p id="svc-script-desc">オリジナル映画脚本の執筆・開発を行い、実際の映画として世に送り出すことを目指して活動しています。短編・中編を中心に、ハリウッド式・日本式それぞれの脚本術を取り入れながら物語を組み立てるのが特徴です。脚本が完成したら、共に映画化へ動いてくれる制作スタジオ・プロデューサー・関係者の方を探しています。</p>
-      </div>
-      <div id="worksGrid">
-        <p style="color:var(--muted);font-size:.9rem;padding:2rem 0">読み込み中…</p>
-      </div>
-      <div class="split-row">
-        <p class="works-support-title" id="svc-recruit-title-projects">オリジナル脚本の映画化に向けて、制作仲間を募集しています</p>
-        <p class="works-support-body" id="svc-recruit-body-projects">脚本完成後、実際の映画として制作するにあたり、共に動いてくださる制作スタジオ・プロデューサー・関係者の方を探しています。撮影・キャスティング・資金面など、映画化に向けて必要となる工程全般でご協力いただける方を歓迎します。まずは脚本を読んでいただくところからでも構いません。</p>
-        <p style="font-size:.78rem;color:var(--muted);margin-top:.6rem">※ 脚本の執筆依頼は承っておりません。オリジナル脚本の販売も行っておりません。</p>
-        <a href="#contact" class="btn btn-primary" style="margin-top:1.2rem;display:inline-block">参加・協力する →</a>
-      </div>
-    </div>
+<section class="band soft" id="modeling"><div class="in two">
+  <h2>モデリング制作</h2>
+  <div>
+    <p>3Dモデリングの制作も受けています。VRChat用のアイテムから小物まで、Blenderでつくれるものならご相談ください。</p>
+    <div class="links"><a class="btn" href="#contact" data-topic="3Dモデリングの依頼">モデリングを相談する</a></div>
   </div>
-</section>
+</div></section>
 
+<section class="band" id="news"><div class="in two">
+  <h2>ニュース</h2>
+  <div>
+    <ul class="news" id="newsList"><li class="dim">読み込んでいます…</li></ul>
+    <button class="quiet" id="newsMore" hidden>これまでのニュースも見る</button>
+  </div>
+</div></section>
 
-<!-- ─── JOIN US ─── -->
-<section class="join" id="join">
-  <h2 class="section-title reveal">JOIN THE CREW.</h2>
-  <div class="split-list reveal" style="margin-top:3rem">
-    <div class="split-row">
-      <p class="join-lead" id="join-lead-text">クリエイティブに、一緒に。</p>
-      <p class="join-body">
-        <span id="join-body-text">Blenderの経験がある方、脚本制作の経験がある方、そして一緒に何かを作りたいという気持ちがある方を歓迎します。まずは気軽にご連絡ください。</span>
-      </p>
-      <a href="#contact" class="btn btn-primary join-cta" style="margin-top:1.5rem">参加を申し込む →</a>
-    </div>
+<section class="band soft" id="contact"><div class="in two">
+  <div>
+    <h2>お問い合わせ</h2>
+    <p class="dim" style="margin-top:14px">モデリングの依頼、作品についてのご連絡、制作への参加は、こちらからお送りください。通常2営業日以内にお返事します。</p>
   </div>
-</section>
+  <form id="contactForm">
+    <label>ご用件
+      <select id="topic"><option>3Dモデリングの依頼</option><option>作品について</option><option>制作への参加</option><option>BOOTHの商品について</option><option>その他</option></select>
+    </label>
+    <div class="pair">
+      <label>お名前<input id="name" autocomplete="name" required></label>
+      <label>メールアドレス<input id="email" type="email" autocomplete="email" required></label>
+    </div>
+    <label>内容<textarea id="message" rows="5" required></textarea></label>
+    <button class="btn">メールを作成する</button>
+    <p id="sent" role="status"></p>
+  </form>
+</div></section>
 
-<!-- ─── CONTACT ─── -->
-<section class="contact" id="contact">
-  <div class="contact-inner">
-    <h2 class="reveal">LET'S CREATE TOGETHER.</h2>
-    <form class="contact-form reveal" id="contactForm">
-      <div class="form-row">
-        <div class="form-group">
-          <label for="name">お名前</label>
-          <input type="text" id="name" placeholder="山田 太郎" required>
-        </div>
-        <div class="form-group">
-          <label for="email">メールアドレス</label>
-          <input type="email" id="email" placeholder="your@email.com" required>
-        </div>
-      </div>
-      <div class="form-group">
-        <label for="service">お問い合わせ</label>
-        <select id="service" required>
-          <option value="" disabled selected>お問い合わせ内容を選択</option>
-          <option value="booth">3Dモデル販売について（BOOTH）</option>
-          <option value="3d">3Dモデリング受注</option>
-          <option value="film-support">脚本の映画化への参加・制作協力</option>
-          <option value="crew">クルー参加（Blender・脚本経験者など）</option>
-          <option value="other">その他・ご相談</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="message">内容</label>
-        <textarea id="message" rows="5" placeholder="どんなプロジェクトか、スケジュール感、予算感など、お気軽にお書きください。" required></textarea>
-      </div>
-      <div class="submit-row">
-        <button type="submit" class="btn btn-primary">送信する →</button>
-        <span class="submit-note">通常2営業日以内にご返信します</span>
-      </div>
-    </form>
-    <div class="contact-sent" id="contactSent">
-      <p class="contact-sent-title">メールアプリが開きました</p>
-      <p class="contact-sent-body">内容を確認のうえ、そのまま送信してください。通常2営業日以内にご返信します。</p>
-    </div>
-  </div>
-  <div class="meta-strip">
-    <p class="meta-strip-label">スタジオ情報</p>
-    <div class="meta-strip-items">
-      <span>設立 <span id="meta-founded">2025.09.01</span></span>
-      <span>拠点 <span id="meta-base">東京</span></span>
-      <span>代表 <span id="meta-rep">田中 琉暉</span></span>
-    </div>
-  </div>
-</section>
-
-<!-- ─── ADMIN OVERLAY ─── -->
-<div class="admin-overlay" id="adminOverlay">
-  <!-- LOGIN -->
-  <div id="aLogin">
-    <div class="admin-nav-bar">
-      <span class="admin-logo">3<span>●</span>SS Admin</span>
-      <button class="admin-close-btn" id="aCloseBtn">✕ 閉じる</button>
-    </div>
-    <div class="admin-login-box">
-      <h2>管理者ログイン</h2>
-      <p>このページは管理者専用です</p>
-      <div class="a-btn-row" style="margin-bottom:1.5rem">
-        <button class="a-btn-save" id="aGoogleBtn">Googleでログイン</button>
-      </div>
-      <p class="admin-err" id="aErr">パスワードが違います</p>
-      <div class="a-field">
-        <label>Password</label>
-        <input type="password" id="aPass" placeholder="パスワードを入力">
-      </div>
-      <div class="a-btn-row">
-        <button class="a-btn-save" id="aLoginBtn">ログイン</button>
-        <button class="a-btn-cancel" id="aCancelBtn">閉じる</button>
-      </div>
-    </div>
-  </div>
-  <!-- PANEL -->
-  <div id="aPanel" style="display:none">
-    <div class="admin-nav-bar">
-      <span class="admin-logo">3<span>●</span>SS Admin</span>
-      <div class="admin-tabs">
-        <button class="admin-tab active" data-atab="news">ニュース</button>
-        <button class="admin-tab" data-atab="scripts">脚本作品</button>
-        <button class="admin-tab" data-atab="hero-images">ヒーロー画像</button>
-        <button class="admin-tab" data-atab="content">サイト内容</button>
-      </div>
-      <button class="admin-close-btn" id="aPanelClose">✕ 閉じる</button>
-    </div>
-    <div class="admin-body">
-      <!-- NEWS TAB -->
-      <div class="tab-panel active" id="atab-news">
-        <p class="admin-panel-title">ニュース管理</p>
-        <div class="a-card">
-          <p class="a-card-title" id="aFormTitle">新しい記事を書く</p>
-          <input type="hidden" id="aEditId">
-          <div class="a-field"><label>タイトル</label><input type="text" id="aPostTitle" placeholder="記事のタイトル"></div>
-          <div class="a-field">
-            <label>カテゴリ</label>
-            <select id="aPostCat">
-              <option value="production">制作</option>
-              <option value="daily">日常</option>
-              <option value="achievement">実績</option>
-              <option value="film">映画</option>
-              <option value="other">その他</option>
-            </select>
-          </div>
-          <div class="a-field"><label>本文</label><textarea id="aPostBody" rows="7" placeholder="内容を書いてください…"></textarea></div>
-          <div class="a-btn-row">
-            <button class="a-btn-save" id="aSavePost">投稿する</button>
-            <button class="a-btn-cancel" id="aResetPost">キャンセル</button>
-          </div>
-        </div>
-        <p class="admin-panel-title" style="font-size:1.1rem">投稿一覧</p>
-        <div id="aPostList"></div>
-      </div>
-      <!-- SCRIPTS TAB -->
-      <div class="tab-panel" id="atab-scripts">
-        <p class="admin-panel-title">脚本作品管理</p>
-        <div class="a-card">
-          <p class="a-card-title" id="sFormTitle">新しい脚本を追加</p>
-          <input type="hidden" id="sEditId">
-          <div class="a-field"><label>タイトル</label><input type="text" id="sTitle" placeholder="作品タイトル"></div>
-          <div class="a-field">
-            <label>種別</label>
-            <select id="sType">
-              <option value="長編映画 脚本">長編映画 脚本</option>
-              <option value="中編映画 脚本">中編映画 脚本</option>
-              <option value="短編映画 脚本">短編映画 脚本</option>
-              <option value="アニメ 脚本">アニメ 脚本</option>
-              <option value="脚本">脚本</option>
-            </select>
-          </div>
-          <div class="a-field"><label>ステータス（管理画面の一覧にのみ表示）</label><input type="text" id="sStatus" placeholder="例: 脚本執筆中"></div>
-          <div class="a-field"><label>あらすじ</label><textarea id="sSynopsis" rows="4" placeholder="作品のあらすじ…"></textarea></div>
-          <div class="a-field"><label>画像URL（任意・指定すると左に画像、右にあらすじのレイアウトになります）</label><input type="url" id="sImage" placeholder="https://... または /kafu-ibunroku-logo.jpg"></div>
-          <div class="a-field"><label>表示順</label><input type="number" id="sOrder" value="0" min="0"></div>
-          <div class="a-field">
-            <label>脚本PDF（Google DriveのリンクURL）</label>
-            <input type="url" id="sPdfUrl" placeholder="https://drive.google.com/file/d/...">
-            <p style="font-size:.75rem;color:var(--muted);margin-top:.3rem">Google Driveで「リンクを知っている全員」に共有設定したURLを貼ってください。</p>
-          </div>
-          <div class="a-btn-row">
-            <button class="a-btn-save" id="sSaveBtn">保存する</button>
-            <button class="a-btn-cancel" id="sResetBtn">キャンセル</button>
-          </div>
-        </div>
-        <p class="admin-panel-title" style="font-size:1.1rem">脚本一覧</p>
-        <div id="sList"></div>
-      </div>
-      <!-- HERO IMAGES TAB -->
-      <div class="tab-panel" id="atab-hero-images">
-        <p class="admin-panel-title">ヒーロー画像管理</p>
-        <div class="a-card">
-          <p class="a-card-title">画像URLを追加</p>
-          <div class="a-field">
-            <label>画像URL（Imgur・Google フォトなど）</label>
-            <input type="url" id="heroImgUrl" placeholder="https://i.imgur.com/...">
-          </div>
-          <div class="a-field">
-            <label>表示順（小さい数字が先 / 0 = ロゴの次）</label>
-            <input type="number" id="heroImgOrder" value="0" min="0">
-          </div>
-          <div class="a-btn-row">
-            <button class="a-btn-save" id="heroImgAddBtn">追加する</button>
-          </div>
-        </div>
-        <p class="admin-panel-title" style="font-size:1.1rem">現在の画像</p>
-        <p style="font-size:.78rem;color:var(--muted);margin-bottom:1rem">※ 最初の3枚（ロゴ・荷風異聞録・BOOTH広告）は固定表示で、ここでは削除できません。以下は追加分のみです。</p>
-        <div id="heroImgList" class="img-preview-grid"></div>
-      </div>
-      <!-- CONTENT TAB -->
-      <div class="tab-panel" id="atab-content">
-        <p class="admin-panel-title">サイト内容の編集</p>
-        <!-- 1. Footer -->
-        <div class="a-card">
-          <p class="a-card-title">① フッター表記 — 代表者名</p>
-          <div class="a-field"><label>名前（日本語）</label><input type="text" id="ca-meta-rep"></div>
-          <div class="a-btn-row"><button class="a-btn-save" data-asave="meta">保存する</button><span class="save-ok" id="sok-meta">保存しました ✓</span></div>
-        </div>
-        <!-- 2. Services -->
-        <div class="a-card">
-          <p class="a-card-title">② Services — サービス説明文</p>
-          <div class="a-field"><label>オリジナル脚本制作</label><textarea id="ca-svc-script" rows="3"></textarea></div>
-          <div class="a-field"><label>募集バナー タイトル（Projects セクション）</label><input type="text" id="ca-svc-recruit-title"></div>
-          <div class="a-field"><label>募集バナー 本文（Projects セクション）</label><textarea id="ca-svc-recruit-body" rows="2"></textarea></div>
-          <div class="a-field"><label>3Dモデリング受注</label><textarea id="ca-svc-3d" rows="2"></textarea></div>
-          <div class="a-field"><label>3Dモデル販売（BOOTH）</label><textarea id="ca-svc-booth" rows="2"></textarea></div>
-          <div class="a-btn-row"><button class="a-btn-save" data-asave="services">保存する</button><span class="save-ok" id="sok-services">保存しました ✓</span></div>
-        </div>
-        <!-- 3. Join Us -->
-        <div class="a-card">
-          <p class="a-card-title">③ Join Us — クルー募集文</p>
-          <div class="a-field"><label>リード文</label><input type="text" id="ca-join-lead"></div>
-          <div class="a-field"><label>本文</label><textarea id="ca-join" rows="3"></textarea></div>
-          <div class="a-btn-row"><button class="a-btn-save" data-asave="join">保存する</button><span class="save-ok" id="sok-join">保存しました ✓</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ─── FOOTER ─── -->
-<footer>
-  <a href="#" class="footer-logo">
-    <span class="footer-logo-text">3<span class="dot">●</span>STONE STUDIOS</span>
-  </a>
-  <div class="footer-links">
-    <a href="#news">News</a>
-    <a href="#services">Services</a>
-    <a href="#projects">Projects</a>
-    <a href="#join">Join Us</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <p class="footer-copy">© 2026 3 Stone Studios. All rights reserved.</p>
-</footer>
-
-<script type="module" src="/assets/js/main.js"></script>
+</main>
+<footer><div class="in">
+  <a class="name" href="/"><img src="/assets/img/mark.png" alt="" width="40" height="40">3 Stone Studios</a>
+  <a id="youtube" href="https://www.youtube.com/@3stonestudios_jp">YouTube</a>
+  <a href="https://3stonestudios.booth.pm/">BOOTH</a>
+  <span class="dim">© 3 Stone Studios</span>
+</div></footer>
+<script type="module" src="/assets/js/home.js"></script>
 </body>
 </html>

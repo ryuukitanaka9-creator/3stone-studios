@@ -1,0 +1,152 @@
+/* 夜の森。body.film（荷風異聞録のページ）だけ青い霧の色にする */
+:root { --bg: #0b110c; --soft: #141d14; --ink: #eef1e6; --dim: #b3bca9; --line: #2c3a2a; --field: #64745f; --go: #8cc152; --go-ink: #0b110c; }
+.film { --bg: #0b101b; --soft: #131b2a; --ink: #eaeef6; --dim: #b0bacb; --line: #29344a; --field: #66738c; --go: #ecd3a2; --go-ink: #14110a; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; background: #0b110c; }
+body { margin: 0; color-scheme: dark; background: var(--bg); color: var(--ink); font: 16px/1.85 "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif; overflow-x: clip; }
+h1, h2, h3 { margin: 0; font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 500; line-height: 1.35; text-wrap: balance; word-break: auto-phrase; }
+h1 { font-size: clamp(32px, 5vw, 52px); }
+h2 { font-size: clamp(26px, 3.4vw, 38px); }
+h3 { font-size: 24px; }
+p { margin: 0; max-width: 38em; }
+img, video, iframe { display: block; width: 100%; height: auto; border: 0; }
+a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+a:hover { color: var(--go); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--go); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.in { max-width: 1240px; margin: auto; padding-inline: max(5vw, 16px); }
+.band { padding-block: clamp(56px, 8vw, 112px); }
+.soft { background: var(--soft); }
+.dim { color: var(--dim); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 28px 56px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 28px; background: var(--go); color: var(--go-ink); font-weight: 700; line-height: 1.4; border: 0; border-radius: 3px; text-decoration: none; }
+.btn:hover { color: var(--go-ink); filter: brightness(1.1); }
+.skip { position: absolute; left: -999px; z-index: 9; background: var(--go); color: var(--go-ink); padding: 12px 20px; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* ヘッダー */
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); transition: background-color .3s, border-color .3s; }
+header.over:not(:has(nav.open)) { background: transparent; border-color: transparent; }
+header .in { display: flex; align-items: center; gap: 8px 28px; min-height: 64px; }
+.name { display: flex; align-items: center; gap: 10px; margin-right: auto; min-height: 44px; text-decoration: none; font-weight: 700; white-space: nowrap; }
+.name img { width: 40px; height: 40px; border-radius: 50%; }
+nav { display: flex; gap: 4px 24px; }
+nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 15px; white-space: nowrap; }
+nav a[aria-current] { color: var(--go); }
+#menu { display: none; min-height: 44px; padding: 0 14px; background: none; border: 1px solid var(--field); border-radius: 3px; font-size: 15px; }
+
+/* トップ：オープニング映像 */
+.opening { position: relative; height: 100vh; height: 100svh; margin-top: -65px; background: #000; overflow: hidden; }
+.opening video, .opening .anim { height: 100%; object-fit: cover; }
+.opening::after { content: ""; position: absolute; inset: auto 0 0; height: 16%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+/* 自動再生が止められたときだけ、最後のロゴの絵を出す */
+.opening.stopped { background: #000 url(/assets/img/opening-last.jpg) 50% 50% / cover; }
+.opening.stopped video { visibility: hidden; }
+.replay { position: absolute; z-index: 1; inset: 0; margin: auto; width: 88px; height: 88px; padding: 0; background: none; border: 0; border-radius: 50%; }
+.down { position: absolute; z-index: 1; left: 50%; bottom: 12px; translate: -50%; display: grid; place-items: center; width: 48px; height: 48px; }
+.down svg { width: 28px; height: 28px; }
+.lead { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 56px; align-items: center; padding-block: clamp(48px, 7vw, 96px); }
+
+/* トップ：荷風異聞録 */
+.work { background: var(--bg); color: var(--ink); }
+.work .pic { position: relative; }
+.work .pic::after { content: ""; position: absolute; inset: auto 0 0; height: 24%; background: linear-gradient(transparent, var(--bg)); }
+.work .over { position: relative; padding-block: 12px clamp(56px, 7vw, 104px); }
+.work .logo { width: min(100%, 860px); }
+.work .row { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: end; justify-content: space-between; margin-top: 24px; }
+
+/* トップ：商品 */
+.goods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; margin-top: 36px; }
+.goods a { display: block; text-decoration: none; }
+.goods img { border-radius: 4px; aspect-ratio: 5/4; object-fit: cover; object-position: 0 50%; }
+.goods h3 { margin-top: 14px; font: 700 18px/1.5 "Zen Kaku Gothic New", "Hiragino Sans", sans-serif; }
+.goods p { font-size: 15px; line-height: 1.65; color: var(--dim); }
+.goods a:first-child { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px 40px; align-items: center; }
+.goods a:first-child img { aspect-ratio: 3/2; }
+.goods a:first-child h3 { font-size: 28px; margin: 0 0 8px; }
+.goods a:first-child p { font-size: 16px; }
+
+/* トップ：ニュース、スタジオ、お問い合わせ */
+.news { list-style: none; margin: 0; padding: 0; }
+.news li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.news li:first-child { padding-top: 4px; }
+.news li:not(:has(time)) { display: block; }
+.news summary { cursor: pointer; }
+.news summary:hover { color: var(--go); }
+.news details p { margin: 12px 0 8px; color: var(--dim); white-space: pre-line; overflow-wrap: anywhere; }
+time { color: var(--dim); font-variant-numeric: tabular-nums; }
+.quiet { margin-top: 20px; min-height: 44px; padding: 0; background: none; border: 0; text-decoration: underline; text-underline-offset: 5px; }
+dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 28px; margin: 28px 0 0; }
+dt { color: var(--dim); }
+dd { margin: 0; }
+form { display: grid; gap: 20px; }
+label { display: grid; gap: 6px; font-weight: 500; }
+input, select, textarea { width: 100%; min-height: 48px; padding: 10px 14px; background: var(--bg); color: var(--ink); border: 1px solid var(--field); border-radius: 3px; font: inherit; font-weight: 400; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+form .btn { justify-self: start; }
+
+footer { border-top: 1px solid var(--line); padding-block: 36px; font-size: 15px; }
+footer .in { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* 荷風異聞録のページ */
+.hero { position: relative; display: grid; min-height: min(calc(100svh - 65px), 62vw); }
+.hero > img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 100% 50%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 30%, #0b101bcc 62%), linear-gradient(transparent 75%, var(--bg)); }
+.hero .in { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; padding-block: 48px; }
+.hero .in > div { grid-column: 2; display: grid; gap: 20px; justify-items: start; }
+.hero .status { color: var(--go); font-weight: 700; }
+#player { aspect-ratio: 16/9; background: #000; }
+#player iframe { height: 100%; }
+#play { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+#play img { height: 100%; object-fit: cover; }
+#play svg { position: absolute; inset: 0; margin: auto; width: 88px; height: 88px; }
+.story p { font-size: 18px; line-height: 2.1; }
+.story p + p { margin-top: 1.2em; }
+.who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; margin-top: 36px; }
+.who img { aspect-ratio: 9/10; object-fit: cover; }
+.who h3 { margin-top: 16px; }
+.who p { color: var(--dim); }
+.head { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between; }
+.arrows { display: flex; gap: 8px; }
+.arrows button { width: 48px; height: 48px; background: none; border: 1px solid var(--dim); border-radius: 50%; font-size: 20px; line-height: 1; }
+.gallery { --side: calc(max(0px, 50vw - 620px) + max(5vw, 16px)); display: flex; gap: 16px; margin-top: 28px; padding-inline: var(--side); scroll-padding-inline: var(--side); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--field) transparent; }
+.gallery img { flex: none; width: min(84vw, 900px); aspect-ratio: 2.4; object-fit: cover; scroll-snap-align: start; }
+.links { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 28px; }
+
+@media (max-width: 820px) {
+  #menu { display: block; }
+  header .in { flex-wrap: wrap; }
+  nav { display: none; width: 100%; flex-direction: column; padding-bottom: 12px; }
+  nav.open { display: flex; }
+}
+@media (max-width: 760px) {
+  .lead, .two, .pair, .goods a:first-child { grid-template-columns: minmax(0, 1fr); }
+  .goods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .goods a:last-child { grid-column: 1/-1; }
+  .goods a:last-child img { aspect-ratio: 16/9; }
+  .work .pic img { height: 86vw; object-fit: cover; object-position: 52% 50%; }
+  .news li { grid-template-columns: minmax(0, 1fr); }
+  .who { grid-template-columns: minmax(0, 1fr); }
+  .who div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 18px; }
+  .who img { grid-row: 1/3; }
+  .who h3 { align-self: end; margin: 0; }
+  .hero { display: block; min-height: 0; }
+  .hero > img { position: static; height: 74vw; object-position: 39% 50%; }
+  .hero::after { inset: 0 0 auto; height: 74vw; background: linear-gradient(transparent 60%, var(--bg)); }
+  .hero .in { display: block; padding-block: 8px 56px; }
+}
+/* 縦長の画面：石が切れないように映像を横幅に合わせ、上下を闇に溶かして見出しまで1画面に入れる */
+@media (max-aspect-ratio: 13/10) {
+  .opening { height: auto; padding-top: 72px; background: var(--bg); }
+  .opening.stopped { background: var(--bg) url(/assets/img/opening-last.jpg) 50% 100% / auto calc(100% - 72px) no-repeat; }
+  .opening video, .opening .anim { height: auto; aspect-ratio: 27/20; }
+  .opening::before { content: ""; position: absolute; z-index: 1; inset: 71px 0 auto; height: 15vw; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .opening::after { height: 15vw; }
+  .replay { top: 72px; }
+  .down { display: none; }
+  .lead { padding-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
