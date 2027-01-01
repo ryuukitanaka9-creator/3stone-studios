@@ -16,7 +16,7 @@ initializeAppCheck(app, {
   isTokenAutoRefreshEnabled: true,
 });
 
-// 荷風異聞録の本編のURL。公開が決まったらここに入れる（空の間は「近日公開」）。
+// 荷風異聞録の本編のURL。
 // 管理画面で別のURLを入れると、そちらが優先される。
 export const FILM_URL = 'https://www.youtube.com/watch?v=TO_6wQedd48';
 

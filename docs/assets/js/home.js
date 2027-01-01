@@ -1,8 +1,8 @@
 import { collection, getDocs, orderBy, query } from 'https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js';
 import { db } from './firebase.js';
 import { startOpening } from './opening.js';
-import { links } from './site.js';
-import { fmtDate, HIDDEN_NEWS, newestFirst, SITE_NEWS, youtubeId } from './utils.js';
+import './site.js';
+import { fmtDate, HIDDEN_NEWS, newestFirst, SITE_NEWS } from './utils.js';
 
 // 以前の管理画面の場所（/#admin）から来たら、新しい場所へ
 if (location.hash === '#admin') location.replace('/admin/');
@@ -13,14 +13,6 @@ new IntersectionObserver(([e]) => header.classList.toggle('over', e.isIntersecti
   .observe(document.querySelector('.opening'));
 
 startOpening(document.getElementById('opening'), document.getElementById('openingPlay'));
-
-/* ─── 作品のボタン ─── */
-links.then(l => {
-  if (!youtubeId(l.youtubeFilm)) return;
-  const a = document.getElementById('filmLink');
-  a.textContent = '本編を見る';
-  a.href = '/kafu/#watch';
-});
 
 /* ─── ニュース ─── */
 const FIRST = 3;
