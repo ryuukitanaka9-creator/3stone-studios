@@ -1,26 +1,19 @@
 import { links } from './site.js';
+import { FILM_URL } from './firebase.js';
 import { youtubeId } from './utils.js';
 
 /* ─── 本編 ─── */
-links.then(l => {
-  const id = youtubeId(l.youtubeFilm);
-  if (!id) return;
-  document.getElementById('soon').hidden = true;
-  document.getElementById('watchLink').hidden = false;
-  const watch = document.getElementById('watch');
-  watch.hidden = false;
-  // 押されるまでYouTubeは読み込まない
-  document.getElementById('play').addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-    f.title = '荷風異聞録 本編';
-    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-    f.allowFullscreen = true;
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    document.getElementById('player').replaceChildren(f);
-    f.focus();
-  });
-  if (location.hash === '#watch') watch.scrollIntoView();
+// 押されるまでYouTubeは読み込まない
+document.getElementById('play').addEventListener('click', async () => {
+  const id = youtubeId((await links).youtubeFilm) || youtubeId(FILM_URL);
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  f.title = '荷風異聞録 本編';
+  f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  document.getElementById('player').replaceChildren(f);
+  f.focus();
 });
 
 /* ─── 場面 ─── */
