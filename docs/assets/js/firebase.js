@@ -18,7 +18,7 @@ initializeAppCheck(app, {
 
 // 荷風異聞録の本編のURL。公開が決まったらここに入れる（空の間は「近日公開」）。
 // 管理画面で別のURLを入れると、そちらが優先される。
-export const FILM_URL = '';
+export const FILM_URL = 'https://www.youtube.com/watch?v=TO_6wQedd48';
 
 // 管理画面で入れるリンク。空のときの表示は各ページで決める。
 export const linksDoc = doc(db, 'config', 'links');
