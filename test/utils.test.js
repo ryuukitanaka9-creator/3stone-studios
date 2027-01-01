@@ -5,7 +5,7 @@ process.env.TZ = 'Asia/Tokyo';
 
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { fmtDate, httpUrl, youtubeId } from '../docs/assets/js/utils.js';
+import { fmtDate, httpUrl, newestFirst, SITE_NEWS, youtubeId } from '../docs/assets/js/utils.js';
 
 describe('fmtDate', () => {
   test('formats as YYYY.MM.DD with zero padding', () => {
@@ -70,5 +70,17 @@ describe('youtubeId', () => {
       `https://example.com/watch?v=${id}`, `https://youtube.com.evil.example/watch?v=${id}`,
       'https://youtu.be/"><script>', 'https://www.youtube.com/watch?v=short',
     ]) assert.equal(youtubeId(s), '', String(s));
+  });
+});
+
+describe('newestFirst', () => {
+  test('sorts by date, newest first, without changing the input', () => {
+    const posts = [{ date: '2026-07-14T02:00:00.000Z' }, { date: '2027-01-01T03:00:00.000Z' }, { date: '2026-09-21T13:00:00.000Z' }];
+    assert.deepEqual(newestFirst(posts).map(p => p.date.slice(0, 7)), ['2027-01', '2026-09', '2026-07']);
+    assert.equal(posts[0].date.slice(0, 7), '2026-07');
+  });
+
+  test('every built-in news item has a valid date, title and body', () => {
+    for (const p of SITE_NEWS) assert(!isNaN(new Date(p.date)) && p.title && p.body, p.title);
   });
 });

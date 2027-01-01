@@ -8,6 +8,19 @@ export function fmtDate(iso) {
   return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}`;
 }
 
+/** データベースではなく、ここに直接書くニュース。データベースの記事と日付順に並ぶ（管理画面には出ない） */
+export const SITE_NEWS = [
+  {
+    date: '2027-01-01T03:00:00.000Z',
+    title: '短編アニメーション『荷風異聞録』、YouTubeで公開。',
+    body: 'オリジナル短編アニメーション『荷風異聞録』をYouTubeで公開しました。\n死者の都・峠美で暮らす森番の荷風と少年・寅之助、そして森に現れた白い虎の物語です。約6分、無料でご覧いただけます。',
+    link: { href: '/kafu/#watch', text: '本編を見る' },
+  },
+];
+
+/** 新しい順に並べる。元の配列は変えない */
+export const newestFirst = posts => [...posts].sort((a, b) => new Date(b.date) - new Date(a.date));
+
 /** データベースには残し、サイトには出さないニュース（城戸賞の3件）。管理画面には「非表示」と出る */
 export const HIDDEN_NEWS = new Set([
   '5xGHcnFEc5InRbYN9sQ9', // 2026-08-06
