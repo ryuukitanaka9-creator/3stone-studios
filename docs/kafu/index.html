@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=2">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
 </head>
 <body class="film">
 <a class="skip" href="#main">本文へ</a>
@@ -52,7 +52,7 @@
 </section>
 
 <section class="band" id="watch"><div class="in">
-  <div id="player"><button id="play" aria-label="本編を再生する"><img src="/assets/img/kuromon.jpg" alt="" width="1280" height="532"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#0b101bcc" stroke="#ecd3a2" stroke-width="2"/><path d="M34 27l25 15-25 15z" fill="#ecd3a2"/></svg></button></div>
+  <div class="player" id="player"><button class="play" id="play" aria-label="本編を再生する"><img src="/assets/img/kuromon.jpg" alt="" width="1280" height="532"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#0b101bcc" stroke="#ecd3a2" stroke-width="2"/><path d="M34 27l25 15-25 15z" fill="#ecd3a2"/></svg></button></div>
 </div></section>
 
 <section class="band soft"><div class="in two story">
@@ -87,7 +87,15 @@
   </div>
 </section>
 
-<section class="band"><div class="in two">
+<section class="band" id="making"><div class="in two">
+  <div>
+    <h2>メイキング</h2>
+    <p class="dim" style="margin-top:14px">灰色の形から組み上がる封じの森、荷風と寅之助、白い虎。最初の試し描きと完成した画も並べて見せる、約2分の映像です。</p>
+  </div>
+  <div class="player" id="makingPlayer"><button class="play" id="makingPlay" aria-label="メイキングを再生する"><img src="/assets/img/making.jpg" alt="" width="1280" height="720" loading="lazy"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#0b101bcc" stroke="#ecd3a2" stroke-width="2"/><path d="M34 27l25 15-25 15z" fill="#ecd3a2"/></svg></button></div>
+</div></section>
+
+<section class="band soft"><div class="in two">
   <h2>制作</h2>
   <div><dl style="margin-top:0"><dt>脚本・監督</dt><dd>Ryuki Tanaka</dd><dt>制作</dt><dd>3 Stone Studios</dd><dt>制作ソフト</dt><dd>Blender</dd></dl></div>
 </div></section>
