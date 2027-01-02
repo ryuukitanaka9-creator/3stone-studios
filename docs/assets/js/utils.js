@@ -8,8 +8,17 @@ export function fmtDate(iso) {
   return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}`;
 }
 
+/** 荷風異聞録のメイキング */
+export const MAKING_URL = 'https://www.youtube.com/watch?v=7R0-qN19nSM';
+
 /** データベースではなく、ここに直接書くニュース。データベースの記事と日付順に並ぶ（管理画面には出ない） */
 export const SITE_NEWS = [
+  {
+    date: '2027-01-02T03:00:00.000Z',
+    title: '『荷風異聞録』のメイキングを公開。',
+    body: '短編アニメーション『荷風異聞録』ができるまでを見せるメイキング映像を、YouTubeで公開しました。\n灰色の形から組み上がる封じの森、荷風と寅之助、白い虎。約2分の映像です。',
+    link: { href: '/kafu/#making', text: 'メイキングを見る' },
+  },
   {
     date: '2027-01-01T03:00:00.000Z',
     title: '短編アニメーション『荷風異聞録』、YouTubeで公開。',

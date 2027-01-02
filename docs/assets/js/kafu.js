@@ -1,20 +1,26 @@
 import { links } from './site.js';
 import { FILM_URL } from './firebase.js';
-import { youtubeId } from './utils.js';
+import { MAKING_URL, youtubeId } from './utils.js';
 
 /* ─── 本編 ─── */
 // 押されるまでYouTubeは読み込まない
-document.getElementById('play').addEventListener('click', async () => {
-  const id = youtubeId((await links).youtubeFilm) || youtubeId(FILM_URL);
-  const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-  f.title = '荷風異聞録 本編';
-  f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-  f.allowFullscreen = true;
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
-  document.getElementById('player').replaceChildren(f);
-  f.focus();
+function player(button, box, title, getUrl) {
+  document.getElementById(button).addEventListener('click', async () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${youtubeId(await getUrl())}?autoplay=1&rel=0`;
+    f.title = title;
+    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    document.getElementById(box).replaceChildren(f);
+    f.focus();
+  });
+}
+player('play', 'player', '荷風異聞録 本編', async () => {
+  const { youtubeFilm } = await links;
+  return youtubeId(youtubeFilm) ? youtubeFilm : FILM_URL;
 });
+player('makingPlay', 'makingPlayer', '荷風異聞録 メイキング', () => MAKING_URL);
 
 /* ─── 場面 ─── */
 const gallery = document.getElementById('gallery');

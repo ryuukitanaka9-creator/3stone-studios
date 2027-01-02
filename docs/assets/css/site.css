@@ -56,17 +56,16 @@ nav a[aria-current] { color: var(--go); }
 .work .over { position: relative; padding-block: 12px clamp(56px, 7vw, 104px); }
 .work .logo { width: min(100%, 860px); }
 .work .row { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: end; justify-content: space-between; margin-top: 24px; }
+/* トップ：メイキング */
+.making { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px 32px; align-items: center; margin-top: clamp(36px, 5vw, 64px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); text-decoration: none; }
+.making p { margin-top: 6px; color: var(--dim); }
 
 /* トップ：商品 */
-.goods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; margin-top: 36px; }
+.goods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; margin-top: 28px; }
 .goods a { display: block; text-decoration: none; }
 .goods img { border-radius: 4px; aspect-ratio: 5/4; object-fit: cover; object-position: 0 50%; }
-.goods h3 { margin-top: 14px; font: 700 18px/1.5 "Zen Kaku Gothic New", "Hiragino Sans", sans-serif; }
-.goods p { font-size: 15px; line-height: 1.65; color: var(--dim); }
-.goods a:first-child { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px 40px; align-items: center; }
-.goods a:first-child img { aspect-ratio: 3/2; }
-.goods a:first-child h3 { font-size: 28px; margin: 0 0 8px; }
-.goods a:first-child p { font-size: 16px; }
+.goods h3 { margin-top: 12px; font: 700 16px/1.5 "Zen Kaku Gothic New", "Hiragino Sans", sans-serif; }
+.goods p { font-size: 14px; line-height: 1.6; color: var(--dim); }
 
 /* トップ：ニュース、スタジオ、お問い合わせ */
 .news { list-style: none; margin: 0; padding: 0; }
@@ -97,11 +96,11 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 30%, #0b101bcc 62%), linear-gradient(transparent 75%, var(--bg)); }
 .hero .in { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; padding-block: 48px; }
 .hero .in > div { grid-column: 2; display: grid; gap: 20px; justify-items: start; }
-#player { aspect-ratio: 16/9; background: #000; }
-#player iframe { height: 100%; }
-#play { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
-#play img { height: 100%; object-fit: cover; }
-#play svg { position: absolute; inset: 0; margin: auto; width: 88px; height: 88px; }
+.player { aspect-ratio: 16/9; background: #000; }
+.player iframe { height: 100%; }
+.play { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+.play img { height: 100%; object-fit: cover; }
+.play svg { position: absolute; inset: 0; margin: auto; width: 88px; height: 88px; }
 .story p { font-size: 18px; line-height: 2.1; }
 .story p + p { margin-top: 1.2em; }
 .who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; margin-top: 36px; }
@@ -123,12 +122,14 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 /* スマホ：並びはパソコンと同じまま、文字と間隔だけ画面に合わせる。文章の多い所だけ縦に積む */
 @media (max-width: 760px) {
-  .lead, .two, .goods a:first-child { grid-template-columns: minmax(0, 1fr); }
+  .lead, .two { grid-template-columns: minmax(0, 1fr); }
   .lead { padding-block: 40px 56px; }
-  .goods { gap: 28px 10px; }
-  .goods a:first-child h3 { font-size: 22px; margin-bottom: 4px; }
-  .goods a:not(:first-child) h3 { font-size: 14px; margin-top: 10px; }
-  .goods a:not(:first-child) p { font-size: 13px; }
+  .goods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .goods h3 { font-size: 15px; margin-top: 8px; }
+  .goods p { font-size: 13px; }
+  .making { gap: 14px; }
+  .making h3 { font-size: 20px; }
+  .making p { font-size: 14px; line-height: 1.7; }
   .work .pic img { height: 100vw; object-fit: cover; object-position: 52% 50%; }
   .work .over { margin-top: -20vw; z-index: 1; }
   .news li { grid-template-columns: 5.6em minmax(0, 1fr); gap: 2px 12px; }
@@ -137,7 +138,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .who { gap: 10px; margin-top: 28px; }
   .who h3 { font-size: 19px; margin-top: 12px; }
   .who p { font-size: 13px; line-height: 1.7; }
-  #play svg { width: 64px; height: 64px; }
+  .play svg { width: 64px; height: 64px; }
   /* 作品の扉：絵を全画面に敷き、題字と文は下に重ねる */
   .hero { min-height: calc(100vh - 65px); min-height: calc(100svh - 65px); }
   .hero > img { height: max(85vw, 60%); object-position: 44% 50%; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
