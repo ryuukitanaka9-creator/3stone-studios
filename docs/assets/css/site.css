@@ -135,6 +135,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .news li { grid-template-columns: 5.6em minmax(0, 1fr); gap: 2px 12px; }
   .news time { font-size: 14px; line-height: 2.1; }
   .pair { gap: 12px; }
+  footer .name { width: 100%; }
   .who { gap: 10px; margin-top: 28px; }
   .who h3 { font-size: 19px; margin-top: 12px; }
   .who p { font-size: 13px; line-height: 1.7; }
